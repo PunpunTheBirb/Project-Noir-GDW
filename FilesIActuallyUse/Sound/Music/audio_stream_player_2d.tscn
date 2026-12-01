@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ckcq1mbh22oif"]
+
+[ext_resource type="AudioStream" uid="uid://bs7qgwf281u8a" path="res://FilesIActuallyUse/Sound/Music/Night on the Docks - Sax.mp3" id="1_xx0bo"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=1510301154]
+stream = ExtResource("1_xx0bo")
+autoplay = true

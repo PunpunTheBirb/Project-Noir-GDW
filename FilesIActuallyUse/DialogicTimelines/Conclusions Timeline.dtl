@@ -1,0 +1,9 @@
+join Player right
+join Client left
+Client: Have you figured out what happened to him?
+- Yes
+	Player: I've cracked the case.
+	do SceneManager.change_scene_to_solve()
+- No
+	Player: Still looking into things.
+leave --All--

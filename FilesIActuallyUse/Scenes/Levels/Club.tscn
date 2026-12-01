@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://c72ygyy5luqn"]
+
+[ext_resource type="Script" uid="uid://b00hm04fre4nt" path="res://FilesIActuallyUse/Scenes/Levels/club.gd" id="1_02se1"]
+[ext_resource type="PackedScene" uid="uid://b6h8bv3kpgcmi" path="res://FilesIActuallyUse/HUD/HUD.tscn" id="1_co5tt"]
+[ext_resource type="Texture2D" uid="uid://cgr31dq8greov" path="res://FilesIActuallyUse/TempAssets/Fem portriat.png" id="2_fglrv"]
+[ext_resource type="Script" uid="uid://e3f6k15ieq46" path="res://FilesIActuallyUse/Scripts/MapInteract.gd" id="4_55as4"]
+[ext_resource type="PackedScene" uid="uid://bvfhhexj2ny1j" path="res://FilesIActuallyUse/Scenes/Menus/location_popup_text_label.tscn" id="5_jb3gv"]
+[ext_resource type="PackedScene" uid="uid://3k8t23kin4b" path="res://FilesIActuallyUse/Sound/SFX/click_sound.tscn" id="6_55as4"]
+
+[node name="Club" type="Control" unique_id=1348703431]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_02se1")
+
+[node name="Hud" parent="." unique_id=1486623764 instance=ExtResource("1_co5tt")]
+layout_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=497432998]
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer" unique_id=1686780639]
+offset_left = 891.0
+offset_top = 116.0
+offset_right = 1083.0
+offset_bottom = 482.0
+texture_normal = ExtResource("2_fglrv")
+script = ExtResource("4_55as4")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/TextureButton" unique_id=1705576378 instance=ExtResource("5_jb3gv")]
+layout_mode = 1
+offset_left = -45.0
+offset_top = -35.0
+offset_right = 45.0
+offset_bottom = -12.0
+text = "Talk to Fem"
+
+[node name="ClickSound" parent="." unique_id=1554919346 instance=ExtResource("6_55as4")]
+
+[connection signal="pressed" from="CanvasLayer/TextureButton" to="." method="_on_texture_button_pressed"]

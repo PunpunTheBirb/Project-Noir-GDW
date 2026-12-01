@@ -1,0 +1,8 @@
+join Player right
+join Client left
+Player: So you want me to find this brother of yours?
+Client: Yes, normally I wouldn't worry like this but the circumstances are concerning.
+Player: how so?
+Client: As far as I know noones seen him since his last fight.
+leave Client
+leave Player

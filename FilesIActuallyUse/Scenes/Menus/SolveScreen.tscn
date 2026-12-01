@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://dofw0ubl5bt36"]
+
+[ext_resource type="PackedScene" uid="uid://b6h8bv3kpgcmi" path="res://FilesIActuallyUse/HUD/HUD.tscn" id="1_bx1i3"]
+[ext_resource type="Script" uid="uid://5lr7kn8ojgny" path="res://FilesIActuallyUse/Scripts/solve_screen.gd" id="1_sxd86"]
+
+[node name="SolveScreen" type="Control" unique_id=1415705949]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sxd86")
+
+[node name="Hud" parent="." unique_id=1486623764 instance=ExtResource("1_bx1i3")]
+layout_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=285702637]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1984635463]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14406255, 0.14406255, 0.14406255, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1214220616]
+offset_left = 121.0
+offset_top = 64.0
+offset_right = 379.0
+offset_bottom = 189.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=14005291]
+layout_mode = 2
+text = "When was the night of the fight?"
+
+[node name="Label2" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1530090689]
+layout_mode = 2
+text = "November "
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer" unique_id=912553265]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label3" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=89190345]
+layout_mode = 2
+text = "1947."
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer" unique_id=748436374]
+offset_left = 121.0
+offset_top = 142.0
+offset_right = 448.0
+offset_bottom = 267.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer2" unique_id=1790045450]
+layout_mode = 2
+text = "Why has the boxer disappeared "
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer2" unique_id=542118584]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/HBoxContainer2" unique_id=90833075]
+layout_mode = 2
+text = "?"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer" unique_id=751972998]
+offset_left = 121.0
+offset_top = 230.0
+offset_right = 454.0
+offset_bottom = 355.0
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer3" unique_id=1471189314]
+layout_mode = 2
+text = "What is his relationship to Fem"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/HBoxContainer3" unique_id=1377104022]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+
+[node name="Label2" type="Label" parent="CanvasLayer/HBoxContainer3" unique_id=270126828]
+layout_mode = 2
+text = "?"
+
+[node name="SubmitButton" type="Button" parent="CanvasLayer" unique_id=590250953]
+offset_left = 235.0
+offset_top = 442.0
+offset_right = 298.0
+offset_bottom = 473.0
+text = "Submit"
+
+[node name="Feedback Label" type="Label" parent="CanvasLayer/SubmitButton" unique_id=751542916]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.5
+offset_top = 1.0
+offset_right = 47.5
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Placeholder"
+
+[node name="Feedback Label2" type="Label" parent="CanvasLayer/SubmitButton" unique_id=1772001323]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.5
+offset_top = 22.0
+offset_right = 47.5
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Placeholder"
+
+[node name="Feedback Label3" type="Label" parent="CanvasLayer/SubmitButton" unique_id=1982698030]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.5
+offset_top = 46.0
+offset_right = 47.5
+offset_bottom = 69.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Placeholder"
+
+[connection signal="pressed" from="CanvasLayer/SubmitButton" to="." method="_on_submit_button_pressed"]

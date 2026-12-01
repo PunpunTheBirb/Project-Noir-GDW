@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c5qj5orph0w4c"]
+
+[ext_resource type="PackedScene" uid="uid://b6h8bv3kpgcmi" path="res://FilesIActuallyUse/HUD/HUD.tscn" id="1_3wme6"]
+[ext_resource type="Script" uid="uid://cwpijxv6ua7qe" path="res://FilesIActuallyUse/Scripts/boxing_ring.gd" id="1_ocxi6"]
+
+[node name="BoxingRing" type="Control" unique_id=763497836]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ocxi6")
+
+[node name="Hud" parent="." unique_id=1486623764 instance=ExtResource("1_3wme6")]
+layout_mode = 1

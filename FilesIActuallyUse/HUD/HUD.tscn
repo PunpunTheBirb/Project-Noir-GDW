@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://b6h8bv3kpgcmi"]
+
+[ext_resource type="Script" uid="uid://ck2wq40ju3n0x" path="res://FilesIActuallyUse/Scripts/hud.gd" id="1_2ouhs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2ouhs"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cr3hy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d12xj"]
+
+[node name="Hud" type="Control" unique_id=1486623764]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ouhs")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1035082290]
+layer = 2
+visible = false
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=691995666]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Notes Panel" type="ColorRect" parent="CanvasLayer" unique_id=900113547]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NotesEditableText" type="TextEdit" parent="CanvasLayer/Notes Panel" unique_id=1700909265]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -489.0
+offset_top = -299.0
+offset_right = -6.0
+offset_bottom = 299.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 0.6)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2ouhs")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_cr3hy")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_d12xj")
+placeholder_text = "Take notes on what you find"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Notes Panel" unique_id=848766822]
+layout_mode = 0
+offset_left = 640.0
+offset_top = 62.0
+offset_right = 1092.0
+offset_bottom = 571.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Notes Panel/VBoxContainer" unique_id=1765969463]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.021434637, 0.021434635, 0.021434633, 1)
+text = "Who is the victim?
+What Happend to the victim?
+What did the victim do for a living?
+Where was the victim last seen?
+What happened on the night the victim was last seen?"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=191490034]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="OpenNotesButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=273441400]
+layout_mode = 2
+toggle_mode = true
+text = "Notes"
+
+[node name="ReturnButton" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=895103151]
+layout_mode = 2
+text = "Return to map"
+
+[connection signal="toggled" from="CanvasLayer/HBoxContainer/OpenNotesButton" to="." method="_on_open_notes_button_toggled"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

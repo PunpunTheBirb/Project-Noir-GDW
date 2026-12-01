@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://mqsypmwnkoyb"]
+
+[ext_resource type="Script" uid="uid://bgagqnkuidjey" path="res://FilesIActuallyUse/Scripts/office.gd" id="1_06m5b"]
+[ext_resource type="PackedScene" uid="uid://b6h8bv3kpgcmi" path="res://FilesIActuallyUse/HUD/HUD.tscn" id="1_k5qa5"]
+[ext_resource type="PackedScene" uid="uid://bvfhhexj2ny1j" path="res://FilesIActuallyUse/Scenes/Menus/location_popup_text_label.tscn" id="3_7mppx"]
+[ext_resource type="Texture2D" uid="uid://ca3migq8ojl2r" path="res://FilesIActuallyUse/TempAssets/NPC.png" id="3_k8vci"]
+[ext_resource type="Script" uid="uid://e3f6k15ieq46" path="res://FilesIActuallyUse/Scripts/MapInteract.gd" id="3_y7u3i"]
+[ext_resource type="PackedScene" uid="uid://3k8t23kin4b" path="res://FilesIActuallyUse/Sound/SFX/click_sound.tscn" id="6_1eo8y"]
+
+[node name="Office" type="Control" unique_id=2044968593]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06m5b")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=805141002]
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer" unique_id=414579840]
+offset_left = 46.0
+offset_top = 59.0
+offset_right = 234.0
+offset_bottom = 491.0
+texture_normal = ExtResource("3_k8vci")
+script = ExtResource("3_y7u3i")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/TextureButton" unique_id=1705576378 instance=ExtResource("3_7mppx")]
+layout_mode = 1
+grow_horizontal = 1
+text = "Talk to Client"
+
+[node name="Hud" parent="." unique_id=1486623764 instance=ExtResource("1_k5qa5")]
+visible = false
+layout_mode = 1
+
+[node name="ClickSound" parent="." unique_id=1554919346 instance=ExtResource("6_1eo8y")]
+position = Vector2(120, 19)
+
+[connection signal="pressed" from="CanvasLayer/TextureButton" to="." method="_on_texture_button_pressed"]

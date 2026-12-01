@@ -1,0 +1,17 @@
+join Player right
+join Fem left
+Fem: You want something?
+Player: I'm Looking for someone who I'm told frequented this place. Have you seen this man?
+narrator: You show her a picture of the boxer and notice her eye twitch as she sees it.
+- What do you know about him?
+	Fem: I never said---
+	Player: I know you reconized him, what can you tell me?
+	Fem: He's a regular , guess he likes to watch me perform.
+	Player: And?
+	Fem: He's a boxer had a big match against Tony Zuko the other night.
+- Have you seen him here?
+	Fem: Yes. I've seen him in the crowd before. He's a regular.
+	Player: Seen him recently?
+	Fem: Not since his fight against Tony Zuko the other night.
+Player: You were there?
+Fem: Yes, I like to watch him perform too.

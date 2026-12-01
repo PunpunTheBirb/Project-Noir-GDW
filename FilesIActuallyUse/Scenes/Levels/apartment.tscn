@@ -1,0 +1,342 @@
+[gd_scene format=3 uid="uid://c3v25emg5tvx3"]
+
+[ext_resource type="Script" uid="uid://c0nyu1nuo1vmx" path="res://FilesIActuallyUse/Scripts/apartment.gd" id="1_0fcyl"]
+[ext_resource type="PackedScene" uid="uid://b6h8bv3kpgcmi" path="res://FilesIActuallyUse/HUD/HUD.tscn" id="1_gynji"]
+[ext_resource type="Texture2D" uid="uid://b4n4mdq3kskxb" path="res://FilesIActuallyUse/TempAssets/Gloves.png" id="3_2qayg"]
+[ext_resource type="Script" uid="uid://e3f6k15ieq46" path="res://FilesIActuallyUse/Scripts/MapInteract.gd" id="4_7g258"]
+[ext_resource type="PackedScene" uid="uid://bvfhhexj2ny1j" path="res://FilesIActuallyUse/Scenes/Menus/location_popup_text_label.tscn" id="5_ynp6p"]
+[ext_resource type="Texture2D" uid="uid://cnxudxdlvuo1y" path="res://FilesIActuallyUse/TempAssets/Note.png" id="6_7g258"]
+[ext_resource type="Script" uid="uid://cacmqvtxlwwo8" path="res://FilesIActuallyUse/Scenes/Levels/information_panel.gd" id="6_f3v63"]
+[ext_resource type="Texture2D" uid="uid://cgbcfahvvfyow" path="res://FilesIActuallyUse/TempAssets/bloodstain.png" id="7_ynp6p"]
+[ext_resource type="Texture2D" uid="uid://c3cpyreql4lx6" path="res://FilesIActuallyUse/TempAssets/Calandar.png" id="8_uubgu"]
+[ext_resource type="Texture2D" uid="uid://bfml66h2ks6j1" path="res://FilesIActuallyUse/TempAssets/Lipstick.png" id="10_gkpeu"]
+[ext_resource type="PackedScene" uid="uid://3k8t23kin4b" path="res://FilesIActuallyUse/Sound/SFX/click_sound.tscn" id="11_vfcbl"]
+
+[node name="Apartment" type="Control" unique_id=872385074]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0fcyl")
+
+[node name="Hud" parent="." unique_id=1486623764 instance=ExtResource("1_gynji")]
+layout_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1804657789]
+
+[node name="Gloves" type="TextureButton" parent="CanvasLayer" unique_id=1636243929]
+offset_left = 63.0
+offset_top = 145.0
+offset_right = 180.0
+offset_bottom = 285.6629
+texture_normal = ExtResource("3_2qayg")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_7g258")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/Gloves" unique_id=1705576378 instance=ExtResource("5_ynp6p")]
+layout_mode = 1
+offset_left = -54.5
+offset_top = -46.0
+offset_right = 54.5
+offset_bottom = -23.0
+text = "Boxing Gloves"
+horizontal_alignment = 1
+
+[node name="InformationPanel" type="Panel" parent="CanvasLayer/Gloves" unique_id=1664120931]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 274.5
+offset_top = -71.33145
+offset_right = 634.5
+offset_bottom = 288.66858
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_f3v63")
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer/Gloves/InformationPanel" unique_id=1629188924]
+layout_mode = 0
+offset_right = 359.0
+offset_bottom = 305.0
+bbcode_enabled = true
+text = "Gloves
+
+As you inspect the gloves you find a pair of brass knuckles inside"
+
+[node name="Close" type="Button" parent="CanvasLayer/Gloves/InformationPanel" unique_id=1204533303]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -31.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
+[node name="Note" type="TextureButton" parent="CanvasLayer" unique_id=1565393149]
+offset_left = 959.0
+offset_top = 157.0
+offset_right = 1065.0
+offset_bottom = 284.43817
+texture_normal = ExtResource("6_7g258")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_7g258")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/Note" unique_id=668660957 instance=ExtResource("5_ynp6p")]
+layout_mode = 1
+offset_left = -54.5
+offset_top = -46.0
+offset_right = 54.5
+offset_bottom = -23.0
+text = "Note"
+horizontal_alignment = 1
+
+[node name="InformationPanel2" type="Panel" parent="CanvasLayer/Note" unique_id=369206113]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -615.46045
+offset_top = -74.719086
+offset_right = -255.00003
+offset_bottom = 282.2809
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer/Note/InformationPanel2" unique_id=325415867]
+layout_mode = 1
+offset_right = 358.46045
+offset_bottom = 203.5
+mouse_filter = 2
+bbcode_enabled = true
+text = "Note
+Reads:
+To: Boxer
+I do hope that you consider my feelings in all of this.
+
+From: Fem"
+fit_content = true
+scroll_active = false
+
+[node name="Close" type="Button" parent="CanvasLayer/Note/InformationPanel2" unique_id=1734429643]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -31.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
+[node name="Bloodstain" type="TextureButton" parent="CanvasLayer" unique_id=916055498]
+offset_left = 350.0
+offset_top = 446.0
+offset_right = 456.0
+offset_bottom = 573.4382
+texture_normal = ExtResource("7_ynp6p")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_7g258")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/Bloodstain" unique_id=1485282611 instance=ExtResource("5_ynp6p")]
+layout_mode = 1
+offset_left = -54.5
+offset_top = -46.0
+offset_right = 54.5
+offset_bottom = -23.0
+text = "Bloodstain"
+horizontal_alignment = 1
+
+[node name="InformationPanel3" type="Panel" parent="CanvasLayer/Bloodstain" unique_id=2032183093]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.1497498
+offset_top = -364.7191
+offset_right = 353.0
+offset_bottom = -7.7190857
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer/Bloodstain/InformationPanel3" unique_id=1484098821]
+layout_mode = 1
+offset_right = 261.5
+offset_bottom = 203.5
+mouse_filter = 2
+bbcode_enabled = true
+text = "Bloodstain
+
+Seems Fresh"
+fit_content = true
+scroll_active = false
+
+[node name="Close" type="Button" parent="CanvasLayer/Bloodstain/InformationPanel3" unique_id=787267898]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -31.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
+[node name="Calender" type="TextureButton" parent="CanvasLayer" unique_id=1434740418]
+offset_left = 872.0
+offset_top = 446.0
+offset_right = 978.0
+offset_bottom = 573.4382
+texture_normal = ExtResource("8_uubgu")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_7g258")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/Calender" unique_id=470112698 instance=ExtResource("5_ynp6p")]
+layout_mode = 1
+offset_left = -54.5
+offset_top = -46.0
+offset_right = 54.5
+offset_bottom = -23.0
+text = "Calandar"
+horizontal_alignment = 1
+
+[node name="InformationPanel4" type="Panel" parent="CanvasLayer/Calender" unique_id=348463156]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -528.0749
+offset_top = -364.2191
+offset_right = -169.92511
+offset_bottom = -7.219055
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer/Calender/InformationPanel4" unique_id=1492993684]
+layout_mode = 1
+offset_right = 359.0749
+offset_bottom = 203.5
+mouse_filter = 2
+bbcode_enabled = true
+text = "Calendar
+
+November 13th has \"the big night\" written on it"
+fit_content = true
+scroll_active = false
+
+[node name="Close" type="Button" parent="CanvasLayer/Calender/InformationPanel4" unique_id=2056379370]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -31.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
+[node name="Lipstick" type="TextureButton" parent="CanvasLayer" unique_id=1228143206]
+offset_left = 106.0
+offset_top = 437.0
+offset_right = 212.0
+offset_bottom = 564.4382
+texture_normal = ExtResource("10_gkpeu")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("4_7g258")
+
+[node name="LocationPopupTextLabel" parent="CanvasLayer/Lipstick" unique_id=129563297 instance=ExtResource("5_ynp6p")]
+layout_mode = 1
+offset_left = -54.5
+offset_top = -46.0
+offset_right = 54.5
+offset_bottom = -23.0
+text = "Lipstick"
+horizontal_alignment = 1
+
+[node name="InformationPanel5" type="Panel" parent="CanvasLayer/Lipstick" unique_id=541816033]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 237.92511
+offset_top = -355.2191
+offset_right = 596.0749
+offset_bottom = 1.7809448
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer/Lipstick/InformationPanel5" unique_id=433607516]
+layout_mode = 1
+offset_right = 359.0749
+offset_bottom = 203.5
+mouse_filter = 2
+bbcode_enabled = true
+text = "Lipstick
+
+Blood red lipstick"
+fit_content = true
+scroll_active = false
+
+[node name="Close" type="Button" parent="CanvasLayer/Lipstick/InformationPanel5" unique_id=1116830505]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -31.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
+[node name="ClickSound" parent="." unique_id=1554919346 instance=ExtResource("11_vfcbl")]
+visible = false
+position = Vector2(396.9251, 145.5)
+
+[connection signal="pressed" from="CanvasLayer/Gloves" to="." method="_on_gloves_pressed"]
+[connection signal="pressed" from="CanvasLayer/Gloves/InformationPanel/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/Note" to="." method="_on_note_pressed"]
+[connection signal="pressed" from="CanvasLayer/Note/InformationPanel2/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/Bloodstain" to="." method="_on_bloodstain_pressed"]
+[connection signal="pressed" from="CanvasLayer/Bloodstain/InformationPanel3/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/Calender" to="." method="_on_calender_pressed"]
+[connection signal="pressed" from="CanvasLayer/Calender/InformationPanel4/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/Lipstick" to="." method="_on_lipstick_pressed"]
+[connection signal="pressed" from="CanvasLayer/Lipstick/InformationPanel5/Close" to="." method="_on_close_pressed"]

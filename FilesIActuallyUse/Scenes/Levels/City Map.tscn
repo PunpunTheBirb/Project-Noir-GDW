@@ -1,0 +1,180 @@
+[gd_scene format=3 uid="uid://cnx4mahug1f5m"]
+
+[ext_resource type="Script" uid="uid://3k2dlhbsgifh" path="res://FilesIActuallyUse/Scripts/city_map.gd" id="1_nck24"]
+[ext_resource type="PackedScene" uid="uid://b6h8bv3kpgcmi" path="res://FilesIActuallyUse/HUD/HUD.tscn" id="2_83nql"]
+[ext_resource type="Texture2D" uid="uid://dskpowhalgr54" path="res://FilesIActuallyUse/TempAssets/Appartment.png" id="2_auoul"]
+[ext_resource type="Texture2D" uid="uid://dxtsvndjpaip2" path="res://FilesIActuallyUse/TempAssets/Office.png" id="3_cw0n7"]
+[ext_resource type="Script" uid="uid://e3f6k15ieq46" path="res://FilesIActuallyUse/Scripts/MapInteract.gd" id="3_jtcy6"]
+[ext_resource type="Texture2D" uid="uid://dxa7giac35h37" path="res://FilesIActuallyUse/TempAssets/Ring.png" id="4_jtcy6"]
+[ext_resource type="PackedScene" uid="uid://bvfhhexj2ny1j" path="res://FilesIActuallyUse/Scenes/Menus/location_popup_text_label.tscn" id="4_ndno8"]
+[ext_resource type="Script" uid="uid://bl26xvmih6di2" path="res://FilesIActuallyUse/Scripts/location_popup_text_label.gd" id="5_cw0n7"]
+[ext_resource type="Texture2D" uid="uid://ctxqn2lkqqoei" path="res://FilesIActuallyUse/TempAssets/Club.png" id="8_yf43q"]
+
+[node name="CityMap" type="Control" unique_id=611908602]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nck24")
+
+[node name="Backgorund" type="CanvasLayer" parent="." unique_id=610763077]
+
+[node name="ColorRect" type="ColorRect" parent="Backgorund" unique_id=1325934045]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.103743516, 0.10374353, 0.103743516, 1)
+
+[node name="SelectableLocations" type="CanvasLayer" parent="." unique_id=702639474]
+
+[node name="AppartmentsButton" type="TextureButton" parent="SelectableLocations" unique_id=981927743]
+offset_left = 496.0
+offset_top = 367.0
+offset_right = 592.0
+offset_bottom = 525.0
+toggle_mode = true
+texture_normal = ExtResource("2_auoul")
+script = ExtResource("3_jtcy6")
+
+[node name="LocationPopupTextLabel" parent="SelectableLocations/AppartmentsButton" unique_id=1705576378 instance=ExtResource("4_ndno8")]
+layout_mode = 1
+offset_left = -74.5
+offset_top = -30.0
+offset_right = 74.5
+offset_bottom = -7.0
+
+[node name="OfficeButton" type="TextureButton" parent="SelectableLocations" unique_id=1711465073]
+offset_left = 86.0
+offset_top = 302.0
+offset_right = 196.0
+offset_bottom = 454.0
+texture_normal = ExtResource("3_cw0n7")
+script = ExtResource("3_jtcy6")
+
+[node name="LocationPopupTextLabel" type="Label" parent="SelectableLocations/OfficeButton" unique_id=2108014610]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -67.5
+offset_top = -39.0
+offset_right = 67.5
+offset_bottom = -16.0
+grow_horizontal = 2
+text = "Detective's Office"
+script = ExtResource("5_cw0n7")
+
+[node name="BoxingRingButton" type="TextureButton" parent="SelectableLocations" unique_id=51896444]
+visible = false
+offset_left = 721.0
+offset_top = 214.0
+offset_right = 853.0
+offset_bottom = 309.0
+texture_normal = ExtResource("4_jtcy6")
+script = ExtResource("3_jtcy6")
+
+[node name="LocationPopupTextLabel" type="Label" parent="SelectableLocations/BoxingRingButton" unique_id=178046734]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -45.5
+offset_top = -34.0
+offset_right = 45.5
+offset_bottom = -11.0
+grow_horizontal = 2
+text = "Boxing Ring"
+script = ExtResource("5_cw0n7")
+
+[node name="ClubButton" type="TextureButton" parent="SelectableLocations" unique_id=971655356]
+offset_left = 951.0
+offset_top = 482.0
+offset_right = 1080.971
+offset_bottom = 593.0
+toggle_mode = true
+texture_normal = ExtResource("8_yf43q")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_jtcy6")
+
+[node name="LocationPopupTextLabel" parent="SelectableLocations/ClubButton" unique_id=24899102 instance=ExtResource("4_ndno8")]
+layout_mode = 1
+offset_left = -74.5
+offset_top = -30.0
+offset_right = 74.5
+offset_bottom = -7.0
+text = "Club"
+horizontal_alignment = 1
+
+[node name="Tooltip" type="Panel" parent="SelectableLocations" unique_id=1248110094]
+visible = false
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Content" type="RichTextLabel" parent="SelectableLocations/Tooltip" unique_id=2116895545]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=75385528]
+
+[node name="InformationPanel" type="Panel" parent="CanvasLayer" unique_id=1594347142]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -179.07489
+offset_top = -178.50002
+offset_right = 179.07489
+offset_bottom = 178.50002
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="RichTextLabel" parent="CanvasLayer/InformationPanel" unique_id=766749396]
+layout_mode = 1
+offset_right = 359.0749
+offset_bottom = 203.5
+mouse_filter = 2
+bbcode_enabled = true
+text = "Tutorial
+
+Explore locations within the city to gather intel."
+fit_content = true
+scroll_active = false
+
+[node name="Close" type="Button" parent="CanvasLayer/InformationPanel" unique_id=480466090]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -25.0
+offset_top = -31.0
+offset_right = 25.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Close"
+
+[node name="Hud" parent="." unique_id=1486623764 instance=ExtResource("2_83nql")]
+visible = false
+layout_mode = 1
+mouse_filter = 2
+
+[connection signal="pressed" from="SelectableLocations/AppartmentsButton" to="." method="_on_appartments_button_pressed"]
+[connection signal="pressed" from="SelectableLocations/OfficeButton" to="." method="_on_office_button_pressed"]
+[connection signal="pressed" from="SelectableLocations/BoxingRingButton" to="." method="_on_boxing_ring_button_pressed"]
+[connection signal="pressed" from="SelectableLocations/ClubButton" to="." method="_on_club_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/InformationPanel/Close" to="." method="_on_close_pressed"]

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://b04rb6v47kbda"]
+
+[ext_resource type="Script" uid="uid://ckotrbwh2gtix" path="res://FilesIActuallyUse/Scripts/main_menu.gd" id="1_jne8s"]
+[ext_resource type="Texture2D" uid="uid://de2dkqjvib4yf" path="res://FilesIActuallyUse/TempAssets/Player Portrait.png" id="2_tartc"]
+
+[node name="Main Menu" type="Control" unique_id=70600028]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jne8s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1262589968]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 239.0
+offset_top = -37.0
+offset_right = 347.0
+offset_bottom = 29.0
+grow_vertical = 2
+
+[node name="Start Game Button" type="Button" parent="VBoxContainer" unique_id=2053101631]
+layout_mode = 2
+text = "Start Game"
+
+[node name="Exit Game Button" type="Button" parent="VBoxContainer" unique_id=1245798836]
+layout_mode = 2
+text = "Exit Game
+"
+
+[node name="Label" type="Label" parent="." unique_id=1321238711]
+layout_mode = 0
+offset_left = 179.0
+offset_top = 90.0
+offset_right = 410.0
+offset_bottom = 145.0
+theme_override_font_sizes/font_size = 40
+text = "Project Noir"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2007033178]
+layout_mode = 0
+offset_left = 852.0
+offset_top = -11.0
+offset_right = 1158.0
+offset_bottom = 704.0
+color = Color(0.11858138, 0.11858138, 0.11858138, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=483313544]
+texture_filter = 2
+position = Vector2(852, 439)
+scale = Vector2(2.0935483, 2.0935483)
+texture = ExtResource("2_tartc")
+
+[connection signal="pressed" from="VBoxContainer/Start Game Button" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Exit Game Button" to="." method="_on_exit_game_button_pressed"]
